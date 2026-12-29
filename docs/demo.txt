@@ -1,0 +1,57 @@
+python3 lab/demo.py
+
+NETWATCH   /   poll 1   /   SNMPv2c   /   loopback
+NODE              STATE          UPTIME(s)    RX Mbps    TX Mbps    ERRORS+
+Edge-A            OK                  0.01          -          -          -
+Switch-B          OK                  0.01          -          -          -
+Access-C          OK                  0.01          -          -          -
+
+NETWATCH   /   poll 2   /   SNMPv2c   /   loopback
+NODE              STATE          UPTIME(s)    RX Mbps    TX Mbps    ERRORS+
+Edge-A            OK                  0.81      10.00       5.00          0
+Switch-B          OK                  0.81      19.99      10.00          0
+Access-C          OK                  0.81      30.01      15.01          0
+
+NETWATCH   /   poll 3   /   SNMPv2c   /   loopback
+NODE              STATE          UPTIME(s)    RX Mbps    TX Mbps    ERRORS+
+Edge-A            OK                  1.61      10.00       5.00          0
+Switch-B          LINK_NOT_UP         1.61      20.00      10.00          0
+Access-C          RETRY                  -          -          -          -
+  > Switch-B ALARM LINK_NOT_UP
+
+NETWATCH   /   poll 4   /   SNMPv2c   /   loopback
+NODE              STATE          UPTIME(s)    RX Mbps    TX Mbps    ERRORS+
+Edge-A            INPUT_ERRORS        2.42      10.00       5.00          8
+Switch-B          LINK_NOT_UP         2.42      20.00      10.00          0
+Access-C          NO_RESPONSE            -          -          -          -
+  > Edge-A ALARM INPUT_ERRORS
+  > Access-C ALARM NO_RESPONSE
+
+NETWATCH   /   poll 5   /   SNMPv2c   /   loopback
+NODE              STATE          UPTIME(s)    RX Mbps    TX Mbps    ERRORS+
+Edge-A            OK                  3.22      10.00       5.00          0
+Switch-B          LINK_NOT_UP         3.22      20.00      10.00          0
+Access-C          NO_RESPONSE            -          -          -          -
+  > Edge-A CLEAR INPUT_ERRORS
+
+NETWATCH   /   poll 6   /   SNMPv2c   /   loopback
+NODE              STATE          UPTIME(s)    RX Mbps    TX Mbps    ERRORS+
+Edge-A            OK                  4.02      10.00       5.00          0
+Switch-B          OK                  4.02      20.00      10.00          0
+Access-C          OK                  4.02          -          -          -
+  > Switch-B CLEAR LINK_NOT_UP
+  > Access-C CLEAR NO_RESPONSE
+
+NETWATCH   /   poll 7   /   SNMPv2c   /   loopback
+NODE              STATE          UPTIME(s)    RX Mbps    TX Mbps    ERRORS+
+Edge-A            OK                  4.82      10.01       5.00          0
+Switch-B          OK                  4.82      20.01      10.00          0
+Access-C          OK                  4.82      30.00      15.00          0
+
+NETWATCH   /   poll 8   /   SNMPv2c   /   loopback
+NODE              STATE          UPTIME(s)    RX Mbps    TX Mbps    ERRORS+
+Edge-A            OK                  5.62      10.00       5.00          0
+Switch-B          OK                  5.62      19.99      10.00          0
+Access-C          OK                  5.62      29.98      14.99          0
+SUMMARY alarms=3 clears=3 unsuccessful_polls=3 elapsed_ms=5614
+Event history saved to logs/events.log

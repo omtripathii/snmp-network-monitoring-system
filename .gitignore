@@ -1,0 +1,7 @@
+build/
+logs/
+__pycache__/
+*.pcap*
+*.pyc
+.env
+events.log
